@@ -46,9 +46,10 @@ export class TelephoneEffect extends BaseEffect {
     this.outputNode = this.compressor;
   }
 
-  private makeDistortionCurve(amount: number): Float32Array {
+  private makeDistortionCurve(amount: number): Float32Array<ArrayBuffer> {
     const n = 256;
-    const curve = new Float32Array(n);
+    const buf = new ArrayBuffer(n * 4);
+    const curve: Float32Array<ArrayBuffer> = new Float32Array(buf);
     const deg = Math.PI / 180;
     for (let i = 0; i < n; i++) {
       const x = (i * 2) / n - 1;

@@ -1,0 +1,796 @@
+/* ============================================================
+   VOICE CHANGER - Dark Glassmorphism Theme
+   ============================================================ */
+
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #0f0f1a;
+  --bg-card: rgba(255, 255, 255, 0.04);
+  --bg-card-hover: rgba(255, 255, 255, 0.07);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --text-primary: #e8e8f0;
+  --text-secondary: rgba(255, 255, 255, 0.5);
+  --accent: #00ccff;
+  --accent-glow: rgba(0, 204, 255, 0.3);
+  --danger: #ff4444;
+  --success: #00ff88;
+  --font-mono: 'Courier New', 'Consolas', monospace;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(0, 100, 200, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(100, 0, 200, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(0, 50, 100, 0.05) 0%, transparent 70%);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   HEADER / CONTROL PANEL
+   ============================================================ */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10, 10, 15, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 20px;
+}
+
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.title-section {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+/* ============================================================
+   GLITCH TITLE
+   ============================================================ */
+
+.app-title {
+  font-family: var(--font-mono);
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  text-shadow:
+    0 0 10px rgba(0, 204, 255, 0.7),
+    0 0 20px rgba(0, 204, 255, 0.4),
+    0 0 40px rgba(0, 204, 255, 0.2);
+  position: relative;
+  display: inline-block;
+  animation: glitch-main 8s infinite;
+}
+
+.app-title::before,
+.app-title::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.app-title::before {
+  color: #ff0088;
+  animation: glitch-before 8s infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+}
+
+.app-title::after {
+  color: #00ff88;
+  animation: glitch-after 8s infinite;
+  clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+}
+
+@keyframes glitch-main {
+  0%, 92%, 100% { transform: none; opacity: 1; }
+  93% { transform: skew(-0.5deg); opacity: 0.9; }
+  94% { transform: skew(0.5deg); opacity: 1; }
+  95% { transform: none; }
+}
+
+@keyframes glitch-before {
+  0%, 92%, 100% { transform: none; opacity: 0; }
+  93% { transform: translate(-3px, -1px); opacity: 0.7; }
+  94% { transform: translate(2px, 0); opacity: 0; }
+}
+
+@keyframes glitch-after {
+  0%, 92%, 100% { transform: none; opacity: 0; }
+  93% { transform: translate(3px, 1px); opacity: 0.6; }
+  94.5% { transform: translate(-2px, 0); opacity: 0; }
+}
+
+.app-subtitle {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   CONTROLS ROW
+   ============================================================ */
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* LED Indicator */
+.led-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.led-indicator.active {
+  background: var(--success);
+  border-color: var(--success);
+  box-shadow: 0 0 8px var(--success), 0 0 16px rgba(0, 255, 136, 0.4);
+  animation: led-pulse 2s ease-in-out infinite;
+}
+
+@keyframes led-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Control Buttons */
+.control-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.control-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.control-btn:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.control-btn:active {
+  transform: translateY(0);
+}
+
+/* Mic Button Active State */
+.mic-btn.active {
+  background: rgba(255, 68, 68, 0.15);
+  border-color: var(--danger);
+  color: var(--danger);
+  box-shadow: 0 0 12px rgba(255, 68, 68, 0.3);
+  animation: mic-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes mic-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(255, 68, 68, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(255, 68, 68, 0.6), 0 0 24px rgba(255, 68, 68, 0.2);
+  }
+}
+
+/* Monitor Button Active */
+.monitor-btn.active {
+  background: rgba(0, 204, 255, 0.12);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* Record Button Active */
+.record-btn.active {
+  background: rgba(255, 68, 68, 0.15);
+  border-color: var(--danger);
+  color: var(--danger);
+  animation: record-pulse 1s ease-in-out infinite;
+}
+
+@keyframes record-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Record Timer */
+.record-timer {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--danger);
+  min-width: 45px;
+  letter-spacing: 0.05em;
+}
+
+/* Download Button */
+.download-btn {
+  background: rgba(0, 255, 136, 0.1);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.download-btn:hover {
+  background: rgba(0, 255, 136, 0.2);
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+/* Volume Section */
+.volume-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+}
+
+.volume-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+}
+
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 80px;
+  height: 4px;
+  background: var(--border-color);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent-glow);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent-glow);
+  cursor: pointer;
+  border: none;
+}
+
+/* Viz Section */
+.viz-section {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+}
+
+.viz-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+  margin-right: 4px;
+}
+
+.viz-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viz-btn:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+.viz-btn.active {
+  background: rgba(0, 204, 255, 0.12);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ============================================================
+   VISUALIZER
+   ============================================================ */
+
+.viz-container {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background: rgba(5, 5, 10, 0.8);
+  border-bottom: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.viz-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+}
+
+.visualizer-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.waveform-canvas {
+  z-index: 1;
+  opacity: 0.9;
+}
+
+.freq-canvas {
+  z-index: 2;
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+/* ============================================================
+   EFFECTS SECTION
+   ============================================================ */
+
+.effects-section {
+  padding: 16px 20px;
+  flex: 1;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.2em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.effects-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+}
+
+/* Custom scrollbar */
+.effects-row::-webkit-scrollbar {
+  height: 4px;
+}
+
+.effects-row::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 2px;
+}
+
+.effects-row::-webkit-scrollbar-thumb {
+  background: rgba(0, 204, 255, 0.3);
+  border-radius: 2px;
+}
+
+.effects-row::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 204, 255, 0.5);
+}
+
+/* ============================================================
+   EFFECT CARD
+   ============================================================ */
+
+.effect-card {
+  flex-shrink: 0;
+  min-width: 130px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 14px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: default;
+  transition: all 0.25s ease;
+  scroll-snap-align: start;
+  position: relative;
+  overflow: hidden;
+}
+
+.effect-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.effect-card:hover {
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.effect-card.active {
+  border-color: var(--effect-color, var(--accent));
+  box-shadow:
+    0 0 16px color-mix(in srgb, var(--effect-color, var(--accent)) 30%, transparent),
+    0 0 32px color-mix(in srgb, var(--effect-color, var(--accent)) 15%, transparent),
+    inset 0 0 20px color-mix(in srgb, var(--effect-color, var(--accent)) 5%, transparent);
+  background: color-mix(in srgb, var(--effect-color, var(--accent)) 6%, var(--bg-card));
+}
+
+/* Effect Header */
+.effect-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.effect-emoji {
+  font-size: 1.2rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.effect-name {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.effect-card.active .effect-name {
+  color: var(--effect-color, var(--accent));
+  text-shadow: 0 0 8px var(--effect-color, var(--accent));
+}
+
+/* Toggle Switch */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 32px;
+  height: 18px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  transition: all 0.25s ease;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  left: 2px;
+  top: 2px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  transition: all 0.25s ease;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: var(--effect-color, var(--accent));
+  border-color: var(--effect-color, var(--accent));
+  box-shadow: 0 0 8px var(--effect-color, var(--accent));
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(14px);
+  background: white;
+}
+
+/* Effect Params */
+.effect-params {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.knob-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.knob-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* SVG Knob */
+.knob {
+  cursor: ns-resize;
+  user-select: none;
+  touch-action: none;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.5));
+  transition: filter 0.2s ease;
+}
+
+.knob:hover {
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.5));
+}
+
+.effect-card.active .knob:hover {
+  filter: drop-shadow(0 2px 8px var(--effect-color, var(--accent)));
+}
+
+/* ============================================================
+   PRESETS SECTION
+   ============================================================ */
+
+.presets-section {
+  padding: 12px 20px 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.preset-manager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.preset-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.2em;
+  min-width: 60px;
+}
+
+.preset-select {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  min-width: 160px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.preset-select:hover,
+.preset-select:focus {
+  border-color: rgba(0, 204, 255, 0.4);
+}
+
+.preset-select option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.preset-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.preset-btn:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+.load-btn:hover {
+  border-color: rgba(0, 204, 255, 0.4);
+  color: var(--accent);
+}
+
+.save-btn:hover {
+  border-color: rgba(0, 255, 136, 0.4);
+  color: var(--success);
+}
+
+.delete-btn:hover {
+  border-color: rgba(255, 68, 68, 0.4);
+  color: var(--danger);
+}
+
+/* ============================================================
+   SCROLLBAR (Global)
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .app-header {
+    padding: 10px 12px;
+  }
+
+  .controls-row {
+    gap: 6px;
+  }
+
+  .control-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .volume-slider {
+    width: 60px;
+  }
+
+  .effects-section {
+    padding: 12px;
+  }
+
+  .effect-card {
+    min-width: 118px;
+  }
+
+  .viz-container {
+    height: 160px;
+  }
+}
+
+/* ============================================================
+   UTILITY / ANIMATIONS
+   ============================================================ */
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.effect-card {
+  animation: fade-in 0.3s ease both;
+}
+
+.effect-card:nth-child(1) { animation-delay: 0.05s; }
+.effect-card:nth-child(2) { animation-delay: 0.1s; }
+.effect-card:nth-child(3) { animation-delay: 0.15s; }
+.effect-card:nth-child(4) { animation-delay: 0.2s; }
+.effect-card:nth-child(5) { animation-delay: 0.25s; }
+.effect-card:nth-child(6) { animation-delay: 0.3s; }
+.effect-card:nth-child(7) { animation-delay: 0.35s; }
+.effect-card:nth-child(8) { animation-delay: 0.4s; }
+.effect-card:nth-child(9) { animation-delay: 0.45s; }
+
+/* Scanline overlay for retro feel */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.015) 2px,
+    rgba(0, 0, 0, 0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
